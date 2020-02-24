@@ -1,0 +1,27 @@
+#!/bin/bash
+
+#set -x
+
+LOG=/home/pi/AccesControl/reloadSystem-`date '+%m'`.log
+HISTORICO=65
+
+echo "reloadSystem: `date '+%Y-%m-%d %H:%M'`"
+echo "reloadSystem: `date '+%Y-%m-%d %H:%M'`" >> ${LOG}
+
+USBNAME=UART
+PATH=$PATH:/bin:/usr/bin
+BUS=`/usr/bin/lsusb |/bin/grep -i UART | /usr/bin/cut -d" " -f2`
+DEVICE=`/usr/bin/lsusb |/bin/grep -i UART | /usr/bin/cut -d" " -f4 | /usr/bin/tr -d ":"`
+/usr/bin/lsusb -v -s $BUS:$DEVICE | /bin/grep Status >> ${LOG}
+LSUSB=$(/usr/bin/lsusb | /bin/grep --ignore-case $USBNAME)
+FOLD="/dev/bus/usb/"$(echo $LSUSB | cut --delimiter=' ' --fields='2')"/"$(echo $LSUSB | cut --delimiter=' ' --fields='4' | tr --delete ":")
+echo $LSUSB >> ${LOG}
+echo $FOLD >> ${LOG}
+/home/pi/AccesControl/usbreset $FOLD
+/usr/bin/lsusb -v -s $BUS:$DEVICE |/bin/grep Status >> ${LOG}
+
+
+
+
+find /home/pi/AccesControl -name "reloadSystem-*.log" -mtime +${HISTORICO} -exec rm -f {} \;
+find /home/pi/AccesControl -name "service*.out" -mtime +${HISTORICO} -exec rm -f {} \;

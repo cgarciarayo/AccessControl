@@ -1,0 +1,34 @@
+#!/bin/bash
+
+#set -x
+
+LOG=/home/pi/AccesControl/reloadSystem-`date '+%m'`.log
+HISTORICO=65
+
+echo "reloadSystem: `date '+%Y-%m-%d %H:%M'`"
+echo "reloadSystem: `date '+%Y-%m-%d %H:%M'`" >> ${LOG}
+
+USBNAME=UART
+PATH=$PATH:/bin:/usr/bin
+#/usr/sbin/service access_control_2 stop >> /var/log/AccessControl.log 2>&1
+#### JLC
+BUS=`/usr/bin/lsusb |/bin/grep -i UART | /usr/bin/cut -d" " -f2`
+DEVICE=`/usr/bin/lsusb |/bin/grep -i UART | /usr/bin/cut -d" " -f4 | /usr/bin/tr -d ":"`
+/usr/bin/lsusb -v -s $BUS:$DEVICE | /bin/grep Status >> ${LOG}
+#### JLC
+/usr/sbin/service access_control_2 stop
+
+LSUSB=$(/usr/bin/lsusb | /bin/grep --ignore-case $USBNAME)
+FOLD="/dev/bus/usb/"$(echo $LSUSB | cut --delimiter=' ' --fields='2')"/"$(echo $LSUSB | cut --delimiter=' ' --fields='4' | tr --delete ":")
+echo $LSUSB >> ${LOG}
+echo $FOLD >> ${LOG}
+/home/pi/AccesControl/usbreset $FOLD
+#### JLC
+/usr/bin/lsusb -v -s $BUS:$DEVICE |/bin/grep Status >> ${LOG}
+#### JLC
+
+#/usr/sbin/service access_control_2 start >> /var/log/AccessControl.log 2>&1
+/usr/sbin/service access_control_2 start
+
+find /home/pi/AccesControl -name "reloadSystem-*.log" -mtime +${HISTORICO} -exec rm -f {} \;
+find /home/pi/AccesControl -name "service*.out" -mtime +${HISTORICO} -exec rm -f {} \;

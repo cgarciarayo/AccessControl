@@ -1,0 +1,51 @@
+#!/bin/sh
+
+#PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+LOG=/home/pi/AccesControl/service-`date '+%m'`.out
+
+do_start () {
+	#uname -snrvm > /var/run/motd.dynamic
+        echo "`date '+%Y%m%d%H%M'` - Start" >> ${LOG}
+	nohup /usr/bin/python /home/pi/AccesControl/AccesLauncher.py >> ${LOG} 2>&1 &
+}
+
+do_stop () {
+        echo "`date '+%Y%m%d%H%M'` - Stop" >> ${LOG}
+	process=`ps -fea|grep -i python | grep -v grep | awk '{print $2}'`
+	kill -9 $process
+}
+
+do_status () {
+        echo "`date '+%Y%m%d%H%M'` - Status" >> ${LOG}
+	alive=`ps -fea|grep -i python | grep -v grep | awk '{print $2}' | wc -l`
+
+	if [ $alive -gt 0 ] ; then
+		echo "proccess OK!"
+	else
+		echo "proccess not running, nobody can go out!!!"
+	fi
+}
+
+case "$1" in
+  start|"")
+	do_start
+	;;
+  restart|reload|force-reload)
+	echo "Error: argument '$1' not supported" >&2
+	exit 3
+	;;
+  stop)
+	do_stop
+	;;
+  status)
+	do_status
+	exit $?
+	;;
+  *)
+	echo "Usage: motd [start|stop|status]" >&2
+	exit 3
+	;;
+esac
+
+:
