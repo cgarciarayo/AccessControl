@@ -23,7 +23,6 @@ config.read('NukiConfig.cfg')
 # IMPORTNAT: Authentication token needed for make api calls:
 MASTER_AUTH_TOKEN = config['Bridge']['auth_token']  # MASTER_AUTH_TOKEN = "Vx6f37RwlGGJXXAk"
 
-
 # (You can put this in the app, should be the same token that is in config file)
 
 
@@ -72,7 +71,7 @@ class NukiApi:
         port, the ID of each bridge and the date of the last change of the entry in the JSON array."""
 
         url = EndpointsUrls.DISCOVER_BRIDGE.value
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         # url = "https://webhook.site/524106ef-10a1-40a9-98fe-db60e0f79487"
         # Esta pagina permite devolver la respuesta que tu quieras (util)
@@ -82,7 +81,7 @@ class NukiApi:
             str_data = response.content.decode("utf-8", "ignore")
             resp_dict = json.loads(str_data)
 
-            logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+            # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
             if resp_dict['errorCode'] == 0:
 
                 if len(resp_dict['bridges']) == 0:
@@ -119,7 +118,7 @@ class NukiApi:
         Otherwise the bridge returns a negative success and no token."""
 
         url = EndpointsUrls.BRIDGE_AUTH.value.format(bridge_ip, bridge_port)
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         try:
             response = requests.get(url)
@@ -127,7 +126,7 @@ class NukiApi:
             res = json.loads(str_data)
             resp_dict = json.loads(res)
 
-            logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+            # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
 
             if resp_dict['success']:
                 return resp_dict['token']
@@ -144,7 +143,7 @@ class NukiApi:
         """ Returns all Nuki devices in range and some device information of the bridge itself"""
 
         url = EndpointsUrls.BRIDGE_INFO.value.format(bridge_ip, bridge_port, auth_token)
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         try:
             response = requests.get(url)
@@ -152,7 +151,7 @@ class NukiApi:
                 str_data = json.dumps(response.content.decode())
                 res = json.loads(str_data)
                 resp_dict = json.loads(res)
-                logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+                # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
 
                 if len(resp_dict) > 0:
                     if resp_dict['ids']['serverId'] is not None:
@@ -183,7 +182,7 @@ class NukiApi:
         """ Returns a list of all paired Nuki devices to the bridge"""
 
         url = EndpointsUrls.LOCK_LIST.value.format(bridge_ip, bridge_port, auth_token)
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         try:
             response = requests.get(url)
@@ -191,7 +190,7 @@ class NukiApi:
             if response.status_code != 401:
                 str_data = response.content.decode("utf-8", "ignore")
                 resp_dict = json.loads(str_data)
-                logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+                # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
                 if len(resp_dict) == 0:
                     logger.error('There arent Lockers in the actual network')
                     return None
@@ -224,7 +223,7 @@ class NukiApi:
         """ Retrieves and returns the current lock state of a given Nuki device """
 
         url = EndpointsUrls.LOCK_STATE.value.format(bridge_ip, bridge_port, lock_id, auth_token)
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         try:
             response = requests.get(url)
@@ -238,7 +237,7 @@ class NukiApi:
             else:
                 str_data = response.content.decode("utf-8", "ignore")
                 resp_dict = json.loads(str_data)
-                logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+                # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
 
                 if resp_dict['success']:
                     if resp_dict['batteryCritical'] is not None:
@@ -262,7 +261,7 @@ class NukiApi:
         """ Performs a lock action on the given Nuki device """
 
         url = EndpointsUrls.LOCK_ACTION.value.format(bridge_ip, bridge_port, lock_id, auth_token, action)
-        logger.info("Making Request to: " + url)
+        # logger.info("Making Request to: " + url)
 
         try:
             response = requests.get(url)
@@ -281,10 +280,10 @@ class NukiApi:
             else:
                 str_data = response.content.decode("utf-8", "ignore")
                 resp_dict = json.loads(str_data)
-                logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
+                # logger.info('Info: Code ' + str(response.status_code) + ' in request: \"' + url + '\" to Nuki Lock API')
 
                 if resp_dict['success']:
-                    logger.info("Success in locker action with code: " + str(action))
+                    # logger.info("Success in locker action with code: " + str(action))
                     return True
 
                 if not resp_dict['success']:
@@ -415,7 +414,7 @@ class DoorActions:
             logger.error(
                 "ERROR - Please make get_auth_token call and pulse the button in less than 30 seconds for continue, or write the token that its in the app into the config file")
             bridge.auth_token = MASTER_AUTH_TOKEN
-            logger.error("INFO - please retry the operation")
+            # logger.error("INFO - please retry the operation")
         else:
             if bridge.bridge_id is None or bridge.bridge_ip is None or bridge.bridge_port is None:
                 token = bridge.auth_token  # For not lose the value updating the bridge info
@@ -433,7 +432,7 @@ class DoorActions:
             success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id, bridge.auth_token,
                                                LockActions.UNLOCK.value)
             if success:
-                logger.info("INFO - The door operation has been done sucesfully")
+                # logger.info("INFO - The door operation has been done sucesfully")
                 save_config_bridge_to_file(bridge)
                 save_config_locker_to_file(locker)
             if not success:
@@ -456,7 +455,7 @@ class DoorActions:
             logger.error(
                 "ERROR - Please make get_auth_token call and pulse the button in less than 30 seconds for continue, or write the token that its in the app into the config file")
             bridge.auth_token = MASTER_AUTH_TOKEN
-            logger.error("INFO - please retry the operation")
+            # logger.error("INFO - please retry the operation")
         else:
             if bridge.bridge_id is None or bridge.bridge_ip is None or bridge.bridge_port is None:
                 token = bridge.auth_token
@@ -474,7 +473,7 @@ class DoorActions:
             success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id, bridge.auth_token,
                                                LockActions.LOCK.value)
             if success:
-                logger.info("INFO - The door operation has been done sucesfully")
+                # logger.info("INFO - The door operation has been done sucesfully")
                 save_config_bridge_to_file(bridge)
                 save_config_locker_to_file(locker)
             if not success:
@@ -497,7 +496,7 @@ class DoorActions:
             logger.error(
                 "ERROR - Please make get_auth_token call and pulse the button in less than 30 seconds for continue, or write the token that its in the app into the config file")
             bridge.auth_token = MASTER_AUTH_TOKEN
-            logger.error("INFO - please retry the operation")
+            # logger.error("INFO - please retry the operation")
         else:
             if bridge.bridge_id is None or bridge.bridge_ip is None or bridge.bridge_port is None:
                 token = bridge.auth_token  # For not lose the value updating the bridge info
@@ -535,7 +534,7 @@ class DoorActions:
                                                        LockActions.UNLATCH.value)
 
                 if success:
-                    logger.info("INFO - The door operation has been done sucesfully")
+                    # logger.info("INFO - The door operation has been done sucesfully")
                     save_config_bridge_to_file(bridge)
                     save_config_locker_to_file(locker)
                 if not success:
