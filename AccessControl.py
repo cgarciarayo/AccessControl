@@ -153,7 +153,7 @@ GPIO.output(buzzer2_pin , False)
 try:
     portVal=subprocess.check_output(command, shell = True)
     port = portVal.replace("\n","").replace("\\","")
-    logger.info("initial asigned port of usb - serial adapter:" + port)
+    # logger.info("initial asigned port of usb - serial adapter:" + port)
 
     # innerSerial = serial.Serial(port='/dev/ttyUSB0', baudrate=9600, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE,
     #                             bytesize=serial.EIGHTBITS, timeout=0.01)
@@ -165,6 +165,8 @@ try:
 except SerialException  as ei:
     logger.error("EXCEPTION in initial usb ports assignation")
     logger.error(ei)
+    os.system("sudo reboot")
+
 
 def readInnerSensor():
     """ This method is used for read the Acess Card in the Card reader in the entrance door"""
@@ -219,6 +221,7 @@ def readInnerSensor():
         except serial.serialutil.SerialException as e2:
             logger.error("readInnerSensor method: usb - failed handling the exception, port: " + port)
             logger.error(e2)
+            os.system("sudo reboot")
 
         # When the error happen we have to close the door because  employe access is not save
         time.sleep(1)  # wait with pin 18 high
@@ -276,6 +279,7 @@ def readOutterSensor():
         except serial.serialutil.SerialException as e2:
             logger.error("readOutterSensor method: usb - failed handling the exception, port: " + port)
             logger.error(e2)
+            os.system("sudo reboot")
 
 
 def saveAccess(userId, gate):
