@@ -195,7 +195,7 @@ def readInnerSensor():
             if x != innerPreviousCard:  # if the Card is not the previous Card, get the user id and save it into the DB
                 innerPreviousCard = x
                 userId = checkCard(innerPreviousCard, 1)
-                saveAccess(userId, 1)
+                saveAccess(userId, 1,innerPreviousCard)
 
         if innerCount > 40 and readingInnerCard == True:  # if the card was already read, we release and initialize the varibales for read the next card
             readingInnerCard = False
@@ -249,7 +249,7 @@ def readOutterSensor():
             if x != outterPreviousCard:  # if the Card is not the previous Card, get the user id and save it into the DB
                 outterPreviousCard = x
                 userId = checkCard(outterPreviousCard, 0)
-                saveAccess(userId, 0)
+                saveAccess(userId, 0,outterPreviousCard)
 
         if outterCount > 40 and readingOutterCard == True:  # if the card was already read, we release and initialize the varibales for read the next card
             readingOutterCard = False
@@ -282,18 +282,17 @@ def readOutterSensor():
             os.system("sudo reboot")
 
 
-def saveAccess(userId, gate):
+def saveAccess(userId, gate, card):
     """ This method is used for save into the SQLite database the access of a user (Saves the card id of the user, the gate, and the time of operation)
     @:param userdID - the user id
     @:param gate - if the user exits or enter (0/1)"""
-
     print("Saving card")
     c = conn.cursor()  # Creates a object Cursor, that is used for execute SQLite querys
     success = 0
     if userId > 0:
         success = 1
-    c.execute("INSERT INTO access_log (user_id, gate, success, timestamp) VALUES ('" + str(userId) + "', " + str(
-        gate) + ", " + str(success) + ", " + str(int(time.time())) + ");")  # Query
+    c.execute("INSERT INTO access_log (user_id, gate, success, timestamp, card) VALUES ('" + str(userId) + "', " + str(
+        gate) + ", " + str(success) + ", " + str(int(time.time())) + ", \'" + str(card) +"\');")  # Query
     conn.commit()  # Saves the changes that we made to the db
 
 
