@@ -29,7 +29,7 @@ import logging
 
 # imports NukiLocker Module (Smart Lock From used in Cuenca)
 # La siguiente linea debe estar comentada si es la oficina de Madrid:
-import NukiLock
+# import NukiLock
 
 # Define BBDD Manager
 sqliteM = SQLiteManager()
@@ -129,7 +129,7 @@ def openGates():
     # open NukiLocker (NukiLock module )
     # La siguiente linea debe estar comentada si es la oficina de Madrid:
 
-    NukiLock.DoorActions.open_unlatch_door()
+    # NukiLock.DoorActions.open_unlatch_door()
 
     time.sleep(duration)  # wait with pin 18 high
 
