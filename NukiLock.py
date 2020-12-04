@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import time
 import configparser
 import requests
@@ -18,7 +19,8 @@ logger.addHandler(fh)
 
 # Configuration File
 config = configparser.ConfigParser(allow_no_value=True)
-config.read('NukiConfig.cfg')
+config_file = os.path.join(os.path.dirname(__file__), 'NukiConfig.cfg')
+config.read(config_file)
 
 # IMPORTNAT: Authentication token needed for make api calls:
 MASTER_AUTH_TOKEN = config['Bridge']['auth_token']  # MASTER_AUTH_TOKEN = "Vx6f37RwlGGJXXAk"
@@ -70,7 +72,7 @@ class NukiApi:
         same IP address than the one calling the URL within the last 30 days. The array contains the local IP address,
         port, the ID of each bridge and the date of the last change of the entry in the JSON array."""
 
-        url = EndpointsUrls.DISCOVER_BRIDGE
+        url = EndpointsUrls.DISCOVER_BRIDGE.value
         # logger.info("Making Request to: " + url)
 
         # url = "https://webhook.site/524106ef-10a1-40a9-98fe-db60e0f79487"
@@ -117,7 +119,7 @@ class NukiApi:
         The button of the bridge has to be pressed within this timeframe.
         Otherwise the bridge returns a negative success and no token."""
 
-        url = EndpointsUrls.BRIDGE_AUTH.format(bridge_ip, bridge_port)
+        url = EndpointsUrls.BRIDGE_AUTH.value.format(bridge_ip, bridge_port)
         # logger.info("Making Request to: " + url)
 
         try:
@@ -142,7 +144,7 @@ class NukiApi:
     def get_bridge_info(bridge_ip, bridge_port, auth_token, bridge_aux):
         """ Returns all Nuki devices in range and some device information of the bridge itself"""
 
-        url = EndpointsUrls.BRIDGE_INFO.format(bridge_ip, bridge_port, auth_token)
+        url = EndpointsUrls.BRIDGE_INFO.value.format(bridge_ip, bridge_port, auth_token)
         # logger.info("Making Request to: " + url)
 
         try:
@@ -181,7 +183,7 @@ class NukiApi:
     def get_lock_list(bridge_ip, bridge_port, auth_token):
         """ Returns a list of all paired Nuki devices to the bridge"""
 
-        url = EndpointsUrls.LOCK_LIST.format(bridge_ip, bridge_port, auth_token)
+        url = EndpointsUrls.LOCK_LIST.value.format(bridge_ip, bridge_port, auth_token)
         # logger.info("Making Request to: " + url)
 
         try:
@@ -222,7 +224,7 @@ class NukiApi:
     def get_lock_state(bridge_ip, bridge_port, lock_id, auth_token, locker):
         """ Retrieves and returns the current lock state of a given Nuki device """
 
-        url = EndpointsUrls.LOCK_STATE.format(bridge_ip, bridge_port, lock_id, auth_token)
+        url = EndpointsUrls.LOCK_STATE.value.format(bridge_ip, bridge_port, lock_id, auth_token)
         # logger.info("Making Request to: " + url)
 
         try:
@@ -260,7 +262,7 @@ class NukiApi:
     def make_lock_action(bridge_ip, bridge_port, lock_id, auth_token, action):
         """ Performs a lock action on the given Nuki device """
 
-        url = EndpointsUrls.LOCK_ACTION.format(bridge_ip, bridge_port, lock_id, auth_token, action)
+        url = EndpointsUrls.LOCK_ACTION.value.format(bridge_ip, bridge_port, lock_id, auth_token, action)
         # logger.info("Making Request to: " + url)
 
         try:
@@ -430,7 +432,7 @@ class DoorActions:
 
             # make the call to open the door
             success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id, bridge.auth_token,
-                                               LockActions.UNLOCK)
+                                               LockActions.UNLOCK.value)
             if success:
                 # logger.info("INFO - The door operation has been done sucesfully")
                 save_config_bridge_to_file(bridge)
@@ -471,7 +473,7 @@ class DoorActions:
 
             # make the call to open the door
             success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id, bridge.auth_token,
-                                               LockActions.LOCK)
+                                               LockActions.LOCK.value)
             if success:
                 # logger.info("INFO - The door operation has been done sucesfully")
                 save_config_bridge_to_file(bridge)
@@ -521,17 +523,17 @@ class DoorActions:
                     # make the call to open the door
                     success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id,
                                                        bridge.auth_token,
-                                                       LockActions.UNLOCK)
+                                                       LockActions.UNLOCK.value)
                     # The door is unlocked, now unlatch
                     success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id,
                                                        bridge.auth_token,
-                                                       LockActions.UNLATCH)
+                                                       LockActions.UNLATCH.value)
 
                 if locker.state_id == 3:  # (3 = unlocked)
                     # make the call to unlatch the door
                     success = NukiApi.make_lock_action(bridge.bridge_ip, bridge.bridge_port, locker.lock_id,
                                                        bridge.auth_token,
-                                                       LockActions.UNLATCH)
+                                                       LockActions.UNLATCH.value)
 
                 if success:
                     # logger.info("INFO - The door operation has been done sucesfully")
