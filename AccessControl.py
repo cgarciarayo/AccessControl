@@ -29,7 +29,7 @@ import logging
 
 # imports NukiLocker Module (Smart Lock From used in Cuenca)
 # La siguiente linea debe estar comentada si es la oficina de Madrid:
-# import NukiLock
+import NukiLock
 
 # Define BBDD Manager
 sqliteM = SQLiteManager()
@@ -129,7 +129,7 @@ def openGates():
     # open NukiLocker (NukiLock module )
     # La siguiente linea debe estar comentada si es la oficina de Madrid:
 
-    # NukiLock.DoorActions.open_unlatch_door()
+    NukiLock.DoorActions.open_unlatch_door()
 
     time.sleep(duration)  # wait with pin 18 high
 
@@ -160,7 +160,7 @@ try:
 
     innerSerial = serial.Serial(port=port, baudrate=9600, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE,
                                  bytesize=serial.EIGHTBITS, timeout=0.01) # Interior RFID Card Reader
-    outterSerial = serial.Serial(port='/dev/ttyAMA0', baudrate=9600, parity=serial.PARITY_NONE,
+    outterSerial = serial.Serial(port='/dev/ttyS0', baudrate=9600, parity=serial.PARITY_NONE,
                                  stopbits=serial.STOPBITS_ONE, bytesize=serial.EIGHTBITS, timeout=0.008) # Exterior RFID Reader
 except SerialException  as ei:
     logger.error("EXCEPTION in initial usb ports assignation")
