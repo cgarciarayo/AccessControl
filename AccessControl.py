@@ -381,7 +381,7 @@ def checkCard(card, gate):
         ##except:
         ##	pass
         # writeTextToLcd(noAccesText)
-        return 0
+        return -1
 
 
 def openRelay():  # DO NOTHING
