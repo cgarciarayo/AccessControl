@@ -160,7 +160,7 @@ try:
 
     innerSerial = serial.Serial(port=port, baudrate=9600, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE,
                                  bytesize=serial.EIGHTBITS, timeout=0.01) # Interior RFID Card Reader
-    outterSerial = serial.Serial(port='/dev/ttyAMA0', baudrate=9600, parity=serial.PARITY_NONE,
+    outterSerial = serial.Serial(port='/dev/ttyS0', baudrate=9600, parity=serial.PARITY_NONE,
                                  stopbits=serial.STOPBITS_ONE, bytesize=serial.EIGHTBITS, timeout=0.008) # Exterior RFID Reader
 except SerialException  as ei:
     logger.error("EXCEPTION in initial usb ports assignation")
