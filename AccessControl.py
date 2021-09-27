@@ -291,6 +291,7 @@ def saveAccess(userId, gate, card):
     success = 0
     if userId > 0:
         success = 1
+    card = card.decode('ascii', 'ignore')
     c.execute("INSERT INTO access_log (user_id, gate, success, timestamp, card) VALUES ('" + str(userId) + "', " + str(
         gate) + ", " + str(success) + ", " + str(int(time.time())) + ", \'" + str(card) +"\');")  # Query
     conn.commit()  # Saves the changes that we made to the db
